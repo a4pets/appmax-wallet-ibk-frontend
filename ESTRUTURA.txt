@@ -1,0 +1,200 @@
+digital-wallet-ibk-front/
+│
+├── 📄 Documentação
+│   ├── README.md              # Documentação principal
+│   ├── QUICKSTART.md          # Início rápido
+│   ├── DOCKER.md              # Guia completo Docker
+│   ├── COMPLETE-SETUP.md      # Setup completo (todos cenários)
+│   ├── ENTREGA.md             # Resumo da entrega
+│   └── ESTRUTURA.txt          # Este arquivo
+│
+├── ⚙️ Configuração
+│   ├── package.json           # Dependências npm
+│   ├── vite.config.js         # Configuração Vite
+│   ├── .env                   # Variáveis de ambiente (local)
+│   ├── .env.example           # Template de variáveis
+│   └── .gitignore             # Arquivos ignorados pelo git
+│
+├── 🐳 Docker
+│   ├── Dockerfile             # Imagem Docker (multi-stage)
+│   ├── docker-compose.yml     # Orquestração Docker
+│   ├── nginx.conf             # Configuração Nginx
+│   └── .dockerignore          # Arquivos ignorados no build
+│
+├── 🌐 Aplicação
+│   ├── index.html             # HTML principal
+│   │
+│   └── src/
+│       ├── main.js            # Entry point
+│       ├── App.vue            # Componente raiz
+│       ├── style.css          # Estilos globais
+│       │
+│       ├── router/            # Vue Router
+│       │   └── index.js       # Rotas da aplicação
+│       │
+│       ├── services/          # Serviços
+│       │   └── api.js         # Cliente HTTP (Axios)
+│       │
+│       ├── composables/       # Composables Vue
+│       │   └── useAuth.js     # Lógica de autenticação
+│       │
+│       └── views/             # Páginas/Telas
+│           ├── Login.vue      # Tela de login
+│           ├── Register.vue   # Tela de registro
+│           ├── Dashboard.vue  # Dashboard principal
+│           ├── Deposit.vue    # Tela de depósito
+│           ├── Withdraw.vue   # Tela de saque
+│           ├── Transfer.vue   # Tela de transferência
+│           └── Statement.vue  # Tela de extrato
+│
+└── 📦 Build
+    ├── node_modules/          # Dependências (npm install)
+    └── dist/                  # Build de produção (npm run build)
+
+ROTAS DA APLICAÇÃO:
+───────────────────
+
+📍 Públicas (sem autenticação)
+  /login                 → Login.vue
+  /register              → Register.vue
+
+📍 Protegidas (requer JWT)
+  /                      → Redireciona para /dashboard
+  /dashboard             → Dashboard.vue
+  /deposit               → Deposit.vue
+  /withdraw              → Withdraw.vue
+  /transfer              → Transfer.vue
+  /statement             → Statement.vue
+
+TECNOLOGIAS:
+────────────
+
+- Vue.js 3              # Framework JavaScript
+- Vue Router 4          # Sistema de rotas
+- Axios                 # Cliente HTTP
+- Vite                  # Build tool e dev server
+- Nginx (Docker)        # Web server para produção
+
+RECURSOS:
+─────────
+
+✅ Autenticação JWT
+✅ Interceptors HTTP (token automático)
+✅ Route guards (proteção de rotas)
+✅ Formatação de moeda (pt-BR)
+✅ Formatação de datas (pt-BR)
+✅ Loading states
+✅ Error handling
+✅ Responsive design
+✅ Docker multi-stage
+✅ Hot reload (dev)
+✅ Gzip compression (prod)
+✅ Cache de assets (prod)
+✅ Security headers (prod)
+
+COMANDOS:
+─────────
+
+📦 NPM
+  npm install          # Instalar dependências
+  npm run dev          # Desenvolvimento (port 3000)
+  npm run build        # Build para produção
+  npm run preview      # Preview do build
+
+🐳 Docker - Produção
+  docker compose build                    # Build da imagem
+  docker compose up -d                    # Iniciar
+  docker compose logs -f                  # Ver logs
+  docker compose down                     # Parar
+
+🐳 Docker - Desenvolvimento
+  docker compose --profile dev up -d frontend-dev    # Iniciar dev
+  docker compose --profile dev down                   # Parar dev
+  docker compose exec frontend-dev sh                 # Shell
+
+VARIÁVEIS DE AMBIENTE:
+──────────────────────
+
+VITE_API_URL          # URL da API backend
+VITE_APP_NAME         # Nome da aplicação
+VITE_APP_VERSION      # Versão
+VITE_PORT             # Porta do servidor dev
+
+Exemplo (.env):
+  VITE_API_URL=http://localhost:8000/api
+  VITE_APP_NAME=Digital Wallet IBK
+  VITE_APP_VERSION=1.0.0
+  VITE_PORT=3000
+
+PORTAS:
+───────
+
+3000  # Frontend Dev (npm) ou Produção (Docker)
+3001  # Frontend Dev (Docker)
+8000  # Backend API
+
+INTEGRAÇÕES:
+────────────
+
+POST /api/auth/register        # Registrar usuário
+POST /api/auth/login           # Login
+POST /api/auth/logout          # Logout
+GET  /api/wallet/balance       # Consultar saldo
+POST /api/wallet/deposit       # Depositar
+POST /api/wallet/withdraw      # Sacar
+POST /api/wallet/transfer      # Transferir
+GET  /api/wallet/statement     # Extrato
+
+FLUXO DE AUTENTICAÇÃO:
+──────────────────────
+
+1. Usuário faz login → POST /api/auth/login
+2. Recebe token JWT
+3. Token salvo no localStorage
+4. Interceptor adiciona token em todas as requisições
+5. Backend valida token
+6. Se token inválido/expirado → redirect para /login
+
+ARQUITETURA:
+────────────
+
+Frontend (Vue.js) ←→ API REST (Laravel)
+     ↓                      ↓
+  localStorage          JWT + MySQL
+
+DEPLOY:
+───────
+
+1. Build da imagem:     docker compose build
+2. Tag:                 docker tag wallet-frontend registry.com/wallet:v1
+3. Push:                docker push registry.com/wallet:v1
+4. Pull no servidor:    docker pull registry.com/wallet:v1
+5. Run:                 docker run -d -p 80:80 registry.com/wallet:v1
+
+SEGURANÇA:
+──────────
+
+✅ Tokens JWT com expiração
+✅ Rotas protegidas no frontend
+✅ Validação no backend
+✅ CORS configurado
+✅ Security headers (Nginx)
+✅ Senhas hasheadas (backend)
+✅ HTTPS (produção)
+
+PERFORMANCE:
+────────────
+
+✅ Multi-stage Docker build
+✅ Imagem Alpine (~50MB)
+✅ Gzip compression
+✅ Cache de assets (1 ano)
+✅ Code splitting (Vite)
+✅ Lazy loading de rotas
+
+DOCUMENTAÇÃO:
+─────────────
+
+Ver README.md para documentação completa
+Ver DOCKER.md para guia de Docker
+Ver COMPLETE-SETUP.md para setup completo

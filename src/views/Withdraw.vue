@@ -1,0 +1,79 @@
+<template>
+  <div>
+    <div class="navbar">
+      <div class="navbar-content">
+        <h1>💳 Digital Wallet IBK</h1>
+        <nav>
+          <router-link to="/dashboard">Início</router-link>
+          <router-link to="/statement">Extrato</router-link>
+          <button @click="logout()" class="btn btn-danger" style="margin-left: 20px">Sair</button>
+        </nav>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="card">
+        <h2>💸 Sacar</h2>
+
+        <div v-if="success" class="alert alert-success">{{ success }}</div>
+        <div v-if="error" class="alert alert-error">{{ error }}</div>
+
+        <form @submit.prevent="handleWithdraw">
+          <div class="form-group">
+            <label>Valor</label>
+            <input v-model.number="form.amount" type="number" step="0.01" min="0.01" required placeholder="0.00">
+          </div>
+
+          <div class="form-group">
+            <label>Descrição (opcional)</label>
+            <input v-model="form.description" type="text" placeholder="Ex: Saque no caixa eletrônico">
+          </div>
+
+          <button type="submit" class="btn btn-primary" :disabled="loading">
+            {{ loading ? 'Processando...' : 'Sacar' }}
+          </button>
+          <router-link to="/dashboard" class="btn btn-secondary" style="margin-left: 12px">Voltar</router-link>
+        </form>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { useAuth } from '../composables/useAuth'
+import api from '../services/api'
+
+const router = useRouter()
+const { logout } = useAuth()
+
+const form = ref({
+  amount: '',
+  description: ''
+})
+
+const loading = ref(false)
+const error = ref('')
+const success = ref('')
+
+const handleWithdraw = async () => {
+  loading.value = true
+  error.value = ''
+  success.value = ''
+
+  try {
+    await api.withdraw(form.value)
+    success.value = 'Saque realizado com sucesso!'
+    form.value = { amount: '', description: '' }
+
+    setTimeout(() => {
+      router.push('/dashboard')
+    }, 1500)
+  } catch (err) {
+    error.value = err.response?.data?.data?.error || 'Erro ao realizar saque'
+  } finally {
+    loading.value = false
+  }
+}
+</script>

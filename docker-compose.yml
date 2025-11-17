@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: digital-wallet-frontend
+    ports:
+      - "3000:80"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - wallet-network
+
+  # Development service
+  frontend-dev:
+    image: node:20-alpine
+    container_name: digital-wallet-frontend-dev
+    working_dir: /app
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    ports:
+      - "3001:3000"
+    environment:
+      - NODE_ENV=development
+      - VITE_API_URL=http://localhost:8000/api
+    command: npm run dev -- --host 0.0.0.0
+    networks:
+      - wallet-network
+    profiles:
+      - dev
+
+networks:
+  wallet-network:
+    driver: bridge
+    name: wallet-network
