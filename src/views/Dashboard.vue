@@ -6,6 +6,7 @@
         <nav>
           <router-link to="/dashboard">Início</router-link>
           <router-link to="/statement">Extrato</router-link>
+          <router-link to="/profile">Perfil</router-link>
           <button @click="handleLogout" class="btn btn-danger" style="margin-left: 20px">Sair</button>
         </nav>
       </div>

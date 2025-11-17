@@ -48,6 +48,10 @@ export default {
     return api.get('/auth/me')
   },
 
+  changePassword(data) {
+    return api.post('/auth/change-password', { data })
+  },
+
   // Wallet
   getBalance() {
     return api.get('/wallet/balance')

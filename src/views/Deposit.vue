@@ -6,6 +6,7 @@
         <nav>
           <router-link to="/dashboard">Início</router-link>
           <router-link to="/statement">Extrato</router-link>
+          <router-link to="/profile">Perfil</router-link>
           <button @click="logout()" class="btn btn-danger" style="margin-left: 20px">Sair</button>
         </nav>
       </div>
@@ -20,8 +21,8 @@
 
         <form @submit.prevent="handleDeposit">
           <div class="form-group">
-            <label>Valor</label>
-            <input v-model.number="form.amount" type="number" step="0.01" min="0.01" required placeholder="0.00">
+            <label>Valor (R$)</label>
+            <MoneyInput v-model="form.amount" required placeholder="0,00" />
           </div>
 
           <div class="form-group">
@@ -44,6 +45,7 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuth } from '../composables/useAuth'
 import api from '../services/api'
+import MoneyInput from '../components/MoneyInput.vue'
 
 const router = useRouter()
 const { logout } = useAuth()
