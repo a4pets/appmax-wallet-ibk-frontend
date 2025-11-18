@@ -21,6 +21,12 @@
         </button>
       </form>
 
+      <div class="test-credentials">
+        <p><strong>👤 Usuário de Teste:</strong></p>
+        <p><small><strong>Email:</strong> test@example.com</small></p>
+        <p><small><strong>Senha:</strong> password</small></p>
+      </div>
+
       <div class="text-center mt-3">
         <p>Não tem conta? <router-link to="/register">Registre-se</router-link></p>
       </div>

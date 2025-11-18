@@ -8,7 +8,6 @@ const api = axios.create({
   }
 })
 
-// Interceptor para adicionar token
 api.interceptors.request.use(config => {
   const token = localStorage.getItem('token')
   if (token) {
@@ -17,7 +16,6 @@ api.interceptors.request.use(config => {
   return config
 })
 
-// Interceptor para tratar erros
 api.interceptors.response.use(
   response => response,
   error => {
@@ -31,7 +29,6 @@ api.interceptors.response.use(
 )
 
 export default {
-  // Auth
   register(data) {
     return api.post('/auth/register', { data })
   },
@@ -52,7 +49,6 @@ export default {
     return api.post('/auth/change-password', { data })
   },
 
-  // Wallet
   getBalance() {
     return api.get('/wallet/balance')
   },
@@ -77,7 +73,6 @@ export default {
     return api.get(`/wallet/transaction/${id}`)
   },
 
-  // Public
   getAccounts() {
     return api.get('/accounts')
   }

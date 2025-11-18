@@ -38,10 +38,8 @@ const formattedValue = computed(() => {
 const handleInput = (event) => {
   let value = event.target.value
 
-  // Remove tudo exceto dígitos
   value = value.replace(/\D/g, '')
 
-  // Converte para número (divide por 100 para considerar centavos)
   const numericValue = parseFloat(value) / 100
 
   internalValue.value = numericValue
@@ -49,7 +47,6 @@ const handleInput = (event) => {
 }
 
 const handleBlur = () => {
-  // Garante que o valor está formatado corretamente ao perder o foco
   if (internalValue.value === 0 || internalValue.value === '') {
     internalValue.value = 0
     emit('update:modelValue', 0)

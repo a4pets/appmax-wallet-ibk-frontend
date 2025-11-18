@@ -138,7 +138,6 @@ const loadProfile = async () => {
     const userData = response.data.data
     user.value = userData.user || userData
 
-    // Get account info
     const balanceResponse = await api.getBalance()
     agency.value = balanceResponse.data.data.agency || 'N/A'
     account.value = balanceResponse.data.data.account || 'N/A'
@@ -167,7 +166,6 @@ const handleChangePassword = async () => {
     message.value = 'Senha alterada com sucesso!'
     messageType.value = 'success'
 
-    // Clear form
     passwordForm.value = {
       current_password: '',
       new_password: '',

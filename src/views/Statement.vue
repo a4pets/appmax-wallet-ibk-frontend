@@ -121,13 +121,11 @@ const formatCurrency = (value) => {
 
 const formatDate = (date) => {
   try {
-    // Verifica se já tem o horário
     const dateStr = date.includes('T') ? date : date + 'T00:00:00'
     const dateObj = new Date(dateStr)
 
-    // Verifica se a data é válida
     if (isNaN(dateObj.getTime())) {
-      return date // Retorna string original se inválida
+      return date
     }
 
     return dateObj.toLocaleDateString('pt-BR', {
@@ -144,11 +142,10 @@ const formatDate = (date) => {
 
 const formatTime = (time) => {
   if (!time) return '-'
-  return time // API já retorna no formato "HH:MM:SS"
+  return time
 }
 
 const getTransactionClass = (transaction) => {
-  // Transações positivas são créditos (verde), negativas são débitos (vermelho)
   return transaction.amount >= 0 ? 'transaction-credit' : 'transaction-debit'
 }
 

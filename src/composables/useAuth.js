@@ -46,7 +46,6 @@ export function useAuth() {
     try {
       await api.logout()
     } catch (error) {
-      // Continua com logout mesmo se a API falhar
     }
     token.value = null
     user.value = null
