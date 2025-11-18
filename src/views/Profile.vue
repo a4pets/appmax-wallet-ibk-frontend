@@ -36,8 +36,13 @@
               </div>
 
               <div class="form-group">
-                <label>Número da Conta</label>
-                <input v-model="accountNumber" type="text" disabled>
+                <label>Agência</label>
+                <input v-model="agency" type="text" disabled>
+              </div>
+
+              <div class="form-group">
+                <label>Conta</label>
+                <input :value="`${account}-${accountDigit}`" type="text" disabled>
               </div>
 
               <div class="form-group">
@@ -89,7 +94,9 @@ import api from '../services/api'
 const { user, logout } = useAuth()
 
 const loading = ref(true)
-const accountNumber = ref('')
+const agency = ref('')
+const account = ref('')
+const accountDigit = ref('')
 const changingPassword = ref(false)
 const message = ref('')
 const messageType = ref('')
@@ -131,9 +138,11 @@ const loadProfile = async () => {
     const userData = response.data.data
     user.value = userData.user || userData
 
-    // Get account number
+    // Get account info
     const balanceResponse = await api.getBalance()
-    accountNumber.value = balanceResponse.data.data.account_number || 'N/A'
+    agency.value = balanceResponse.data.data.agency || 'N/A'
+    account.value = balanceResponse.data.data.account || 'N/A'
+    accountDigit.value = balanceResponse.data.data.account_digit || ''
   } catch (error) {
     console.error('Erro ao carregar perfil:', error)
     message.value = 'Erro ao carregar perfil'

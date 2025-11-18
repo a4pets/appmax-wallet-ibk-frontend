@@ -21,8 +21,15 @@
 
         <form @submit.prevent="handleTransfer">
           <div class="form-group">
-            <label>Conta Destino</label>
-            <input v-model="form.receiver_account_number" type="text" required placeholder="DW12345678">
+            <label>Agência de Destino</label>
+            <input v-model="form.receiver_agency" type="text" required placeholder="0001" maxlength="4" pattern="\d{4}">
+            <small style="color: #6b7280; font-size: 12px; display: block; margin-top: 4px">Digite 4 dígitos</small>
+          </div>
+
+          <div class="form-group">
+            <label>Conta de Destino</label>
+            <input v-model="form.receiver_account" type="text" required placeholder="123456789" maxlength="9" pattern="\d{9}">
+            <small style="color: #6b7280; font-size: 12px; display: block; margin-top: 4px">Digite 9 dígitos</small>
           </div>
 
           <div class="form-group">
@@ -39,6 +46,7 @@
             {{ loading ? 'Processando...' : 'Transferir' }}
           </button>
           <router-link to="/dashboard" class="btn btn-secondary" style="margin-left: 12px">Voltar</router-link>
+          <router-link to="/accounts" class="btn" style="margin-left: 12px">Ver Contas Disponíveis</router-link>
         </form>
       </div>
     </div>
@@ -56,7 +64,8 @@ const router = useRouter()
 const { logout } = useAuth()
 
 const form = ref({
-  receiver_account_number: '',
+  receiver_agency: '',
+  receiver_account: '',
   amount: '',
   description: ''
 })
@@ -73,7 +82,7 @@ const handleTransfer = async () => {
   try {
     await api.transfer(form.value)
     success.value = 'Transferência realizada com sucesso!'
-    form.value = { receiver_account_number: '', amount: '', description: '' }
+    form.value = { receiver_agency: '', receiver_account: '', amount: '', description: '' }
 
     setTimeout(() => {
       router.push('/dashboard')

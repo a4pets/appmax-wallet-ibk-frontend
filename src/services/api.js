@@ -75,5 +75,10 @@ export default {
 
   getTransaction(id) {
     return api.get(`/wallet/transaction/${id}`)
+  },
+
+  // Public
+  getAccounts() {
+    return api.get('/accounts')
   }
 }

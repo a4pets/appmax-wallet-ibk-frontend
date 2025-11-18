@@ -19,7 +19,7 @@
         <div class="balance-card">
           <h3>Saldo Disponível</h3>
           <div class="balance-amount">{{ formatCurrency(balance) }}</div>
-          <p>Conta: {{ accountNumber }}</p>
+          <p>Agência: {{ agency }} | Conta: {{ account }}-{{ accountDigit }}</p>
         </div>
 
         <h3 style="margin-bottom: 16px">Operações Rápidas</h3>
@@ -65,7 +65,9 @@ const { logout } = useAuth()
 
 const loading = ref(true)
 const balance = ref(0)
-const accountNumber = ref('')
+const agency = ref('')
+const account = ref('')
+const accountDigit = ref('')
 const dailyLimit = ref(0)
 const dailyUsed = ref(0)
 const dailyAvailable = ref(0)
@@ -82,7 +84,9 @@ const loadBalance = async () => {
     const response = await api.getBalance()
     const data = response.data.data
     balance.value = data.balance
-    accountNumber.value = data.account_number
+    agency.value = data.agency || 'N/A'
+    account.value = data.account || 'N/A'
+    accountDigit.value = data.account_digit || ''
     dailyLimit.value = data.daily_limit
     dailyUsed.value = data.daily_used
     dailyAvailable.value = data.daily_available
